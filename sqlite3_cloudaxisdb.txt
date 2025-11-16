@@ -1,0 +1,104 @@
+SQL: Enterprise Gross Margin Leader (1 mark)
+CloudAxis: Enterprise Profitability Audit
+CloudAxis sells analytics subscriptions. Finance suspects one region far outperforms others on enterprise deal margins. Use SQL aggregation to surface the standout region for Q2 FY24 (April–June 2024).
+
+Instructions
+Load the dataset into your SQL engine.
+Filter orders between 2024-04-01 and 2024-06-30.
+Restrict to segment = 'Enterprise'.
+Calculate region-level gross margin as SUM(revenue_usd - cost_usd) / SUM(revenue_usd).
+Return the region with the highest margin percentage.
+Download the order ledger: 
+
+sqlite3 cloudaxis.db < q-sql-enterprise-margin.sql
+-- Write your SQL query afterwards.
+      
+Which region delivers the highest enterprise gross margin?
+East|0.321430790065476
+Correct
+Use GROUP BY region plus a WHERE clause. Express the answer as a region name.
+---
+
+# ✅ **How to Run This SQL in Your Terminal (SQLite)**
+
+### **Step 1 — Create a folder (optional)**
+
+```
+mkdir cloudaxis-sql
+cd cloudaxis-sql
+```
+
+---
+
+# ✅ **Step 2 — Create the SQL file**
+
+Create a file named:
+
+```
+q-sql-enterprise-margin.sql
+```
+
+Paste **all the CREATE TABLE + all INSERTS** exactly as given.
+
+👉 After the inserts, add **your final SQL query** at the bottom:
+
+```
+SELECT region,
+       SUM(revenue_usd - cost_usd) * 1.0 / SUM(revenue_usd) AS margin
+FROM subscription_orders
+WHERE order_date BETWEEN '2024-04-01' AND '2024-06-30'
+  AND segment = 'Enterprise'
+GROUP BY region
+ORDER BY margin DESC
+LIMIT 1;
+```
+
+Save the file.
+
+---
+
+# ✅ **Step 3 — Run SQLite command in terminal**
+
+Make sure SQLite3 is installed:
+
+```
+sqlite3 --version
+```
+
+If you see a version number → You're good.
+
+Now run:
+
+```
+sqlite3 cloudaxis.db < q-sql-enterprise-margin.sql
+```
+
+This will:
+
+* Create the DB
+* Load all your sample rows
+* Run the query
+* Print the region with the highest gross margin
+
+---
+
+# 🎉 **What output should look like**
+
+SQLite will print a single region name, e.g.:
+
+```
+East
+```
+
+(Example — your exact output depends on the data.)
+
+---
+
+# If you want, I can:
+
+✔ compute the exact highest-margin region for you
+✔ generate the SQL file
+✔ generate the shell script to run everything with one command
+
+Just tell me!
+
